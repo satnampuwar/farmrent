@@ -77,6 +77,7 @@
                     <li class="nav-item"><a class="nav-link" href="#demo">Rent Estimator</a></li>
                     <li class="nav-item"><a class="nav-link" href="#crop-share">Crop Share Calculator</a></li>
                     <li class="nav-item"><a class="nav-link" href="#profit-loss">Profit/Loss Tool</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#insurance">Insurance Calculator</a></li>
                     <li class="nav-item"><a class="nav-link" href="#map">Map</a></li>
                     <li class="nav-item"><a class="nav-link" href="#notification">Notifications</a></li>
                     <li class="nav-item"><a class="nav-link" href="#signup">Signup</a></li>
@@ -124,10 +125,8 @@
             <p>We get it – sharing farm details feels personal. That's why we've built FarmRent AI like a trusted neighbor: transparent and secure.</p>
             <ul>
                 <li>Opt-in magic: Share anonymously if you wish, helping the community without a trace back to you.</li>
-                <li>Fort Knox for data: Encrypted, aggregated, and deletable at your say-so. GDPR/CCPA? We've got it covered.</li>
                 <li>No sneaky business: Your info fuels better estimates for all – never sold or shared.</li>
             </ul>
-            <p class="quote">"In farming, as in life, privacy nurtures growth." - Anonymous Farmer</p>
         </div>
     </section>
     <!-- Rent Estimator Demo Section -->
@@ -250,6 +249,7 @@
                 <select id="year" class="form-control mb-2">
                     <option>2024</option>
                     <option>2025</option>
+                    <option>2026</option>
                 </select>
                 <button onclick="calculateRent()" class="btn btn-primary w-100">Harvest the Estimate</button>
                 <p id="result" class="mt-3 text-center"></p>
@@ -308,6 +308,153 @@
                 <div id="pl-export" class="export-btns text-center">
                     <button onclick="exportPLPDF()" class="btn btn-secondary">Export as PDF</button>
                     <button onclick="exportPLCSV()" class="btn btn-secondary">Export as CSV</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Crop Insurance Premium Calculator Section -->
+    <section id="insurance" class="py-5 section tool-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Crop Insurance Premium Calculator (Free Tool)</h2>
+            <p class="tool-desc">Estimate federal crop insurance premiums for corn or soybeans in Illinois counties. Input county, crop, your APH yield, coverage level, and acres for a farmer-paid premium estimate (after subsidy). Based on farmdoc/USDA data—consult an agent for official quotes. Export results below.</p>
+            <div class="calculator mx-auto">
+                <label for="ins-county">County:</label>
+                <select id="ins-county" class="form-control mb-2">
+                    <option value="">--Select County--</option>
+                    <option value="Adams">Adams</option>
+                    <option value="Alexander">Alexander</option>
+                    <option value="Bond">Bond</option>
+                    <option value="Boone">Boone</option>
+                    <option value="Brown">Brown</option>
+                    <option value="Bureau">Bureau</option>
+                    <option value="Calhoun">Calhoun</option>
+                    <option value="Carroll">Carroll</option>
+                    <option value="Cass">Cass</option>
+                    <option value="Champaign">Champaign</option>
+                    <option value="Christian">Christian</option>
+                    <option value="Clark">Clark</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Clinton">Clinton</option>
+                    <option value="Coles">Coles</option>
+                    <option value="Cook">Cook</option>
+                    <option value="Crawford">Crawford</option>
+                    <option value="Cumberland">Cumberland</option>
+                    <option value="DeKalb">DeKalb</option>
+                    <option value="DeWitt">DeWitt</option>
+                    <option value="Douglas">Douglas</option>
+                    <option value="DuPage">DuPage</option>
+                    <option value="Edgar">Edgar</option>
+                    <option value="Edwards">Edwards</option>
+                    <option value="Effingham">Effingham</option>
+                    <option value="Fayette">Fayette</option>
+                    <option value="Ford">Ford</option>
+                    <option value="Franklin">Franklin</option>
+                    <option value="Fulton">Fulton</option>
+                    <option value="Gallatin">Gallatin</option>
+                    <option value="Greene">Greene</option>
+                    <option value="Grundy">Grundy</option>
+                    <option value="Hamilton">Hamilton</option>
+                    <option value="Hancock">Hancock</option>
+                    <option value="Hardin">Hardin</option>
+                    <option value="Henderson">Henderson</option>
+                    <option value="Henry">Henry</option>
+                    <option value="Iroquois">Iroquois</option>
+                    <option value="Jackson">Jackson</option>
+                    <option value="Jasper">Jasper</option>
+                    <option value="Jefferson">Jefferson</option>
+                    <option value="Jersey">Jersey</option>
+                    <option value="Jo Daviess">Jo Daviess</option>
+                    <option value="Johnson">Johnson</option>
+                    <option value="Kane">Kane</option>
+                    <option value="Kankakee">Kankakee</option>
+                    <option value="Kendall">Kendall</option>
+                    <option value="Knox">Knox</option>
+                    <option value="Lake">Lake</option>
+                    <option value="LaSalle">LaSalle</option>
+                    <option value="Lawrence">Lawrence</option>
+                    <option value="Lee">Lee</option>
+                    <option value="Livingston">Livingston</option>
+                    <option value="Logan">Logan</option>
+                    <option value="McDonough">McDonough</option>
+                    <option value="McHenry">McHenry</option>
+                    <option value="McLean">McLean</option>
+                    <option value="Macon">Macon</option>
+                    <option value="Macoupin">Macoupin</option>
+                    <option value="Madison">Madison</option>
+                    <option value="Marion">Marion</option>
+                    <option value="Marshall">Marshall</option>
+                    <option value="Mason">Mason</option>
+                    <option value="Massac">Massac</option>
+                    <option value="Menard">Menard</option>
+                    <option value="Mercer">Mercer</option>
+                    <option value="Monroe">Monroe</option>
+                    <option value="Montgomery">Montgomery</option>
+                    <option value="Morgan">Morgan</option>
+                    <option value="Moultrie">Moultrie</option>
+                    <option value="Ogle">Ogle</option>
+                    <option value="Peoria">Peoria</option>
+                    <option value="Perry">Perry</option>
+                    <option value="Piatt">Piatt</option>
+                    <option value="Pike">Pike</option>
+                    <option value="Pope">Pope</option>
+                    <option value="Pulaski">Pulaski</option>
+                    <option value="Putnam">Putnam</option>
+                    <option value="Randolph">Randolph</option>
+                    <option value="Richland">Richland</option>
+                    <option value="Rock Island">Rock Island</option>
+                    <option value="St. Clair">St. Clair</option>
+                    <option value="Saline">Saline</option>
+                    <option value="Sangamon">Sangamon</option>
+                    <option value="Schuyler">Schuyler</option>
+                    <option value="Scott">Scott</option>
+                    <option value="Shelby">Shelby</option>
+                    <option value="Stark">Stark</option>
+                    <option value="Stephenson">Stephenson</option>
+                    <option value="Tazewell">Tazewell</option>
+                    <option value="Union">Union</option>
+                    <option value="Vermilion">Vermilion</option>
+                    <option value="Wabash">Wabash</option>
+                    <option value="Warren">Warren</option>
+                    <option value="Washington">Washington</option>
+                    <option value="Wayne">Wayne</option>
+                    <option value="White">White</option>
+                    <option value="Whiteside">Whiteside</option>
+                    <option value="Will">Will</option>
+                    <option value="Williamson">Williamson</option>
+                    <option value="Winnebago">Winnebago</option>
+                    <option value="Woodford">Woodford</option>
+                </select>
+                <label for="crop">Crop:</label>
+                <select id="crop" class="form-control mb-2">
+                    <option value="corn">Corn</option>
+                    <option value="soybean">Soybean</option>
+                </select>
+                <label for="aph-yield">APH Yield (bu/acre):</label>
+                <input type="number" id="aph-yield" class="form-control mb-2" placeholder="e.g., 200" min="0">
+                <label for="coverage-level">Coverage Level (%):</label>
+                <select id="coverage-level" class="form-control mb-2">
+                    <option value="50">50%</option>
+                    <option value="55">55%</option>
+                    <option value="60">60%</option>
+                    <option value="65">65%</option>
+                    <option value="70">70%</option>
+                    <option value="75">75%</option>
+                    <option value="80">80%</option>
+                    <option value="85">85%</option>
+                </select>
+                <label for="ins-acres">Property Size (Acres):</label>
+                <input type="number" id="ins-acres" class="form-control mb-2" placeholder="e.g., 100" min="1">
+                <label for="ins-year">Year:</label>
+                <select id="ins-year" class="form-control mb-2">
+                    <option>2024</option>
+                    <option>2025</option>
+                    <option>2026</option>
+                </select>
+                <button onclick="calculateInsurance()" class="btn btn-primary w-100">Secure Your Estimate</button>
+                <p id="ins-result" class="mt-3 text-center"></p>
+                <div id="ins-export" class="export-btns text-center">
+                    <button onclick="exportInsPDF()" class="btn btn-secondary">Export as PDF</button>
+                    <button onclick="exportInsCSV()" class="btn btn-secondary">Export as CSV</button>
                 </div>
             </div>
         </div>
@@ -636,6 +783,7 @@
             else if (acres > 500) sizeFactor = 0.95;
             baseRent *= sizeFactor;
             if (year === '2024') baseRent *= 1.019; // Adjust up for 2024 average (~1.9% higher)
+            else if (year === '2026') baseRent *= 0.981; // Projection: ~1.9% decline for 2026
             document.getElementById('result').innerText = `Estimated Rent: $${Math.round(baseRent)} per acre – Time to thrive!`;
             rentData = { spi, acres, year, estimatedRent: Math.round(baseRent) };
             document.getElementById('rent-export').style.display = 'block';
@@ -739,6 +887,51 @@
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
             link.setAttribute("download", "profit_loss.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        let insData = {}; // For insurance export
+        function calculateInsurance() {
+            const county = document.getElementById('ins-county').value;
+            const crop = document.getElementById('crop').value;
+            const aphYield = parseFloat(document.getElementById('aph-yield').value) || 0;
+            const coverage = parseInt(document.getElementById('coverage-level').value) / 100;
+            const acres = parseFloat(document.getElementById('ins-acres').value) || 1;
+            const year = document.getElementById('ins-year').value;
+            if (!county || aphYield <= 0 || acres < 1) {
+                document.getElementById('ins-result').innerText = 'Please select county and enter valid APH yield/acres.';
+                return;
+            }
+            // Simplified premium formula (approx from farmdoc/USDA): baseRate (county risk) * projectedPrice * coverage - subsidy (55-67%)
+            const projectedPrice = (crop === 'corn' ? (year === '2024' ? 4.79 : (year === '2025' ? 4.70 : 4.61)) : (year === '2024' ? 10.64 : (year === '2025' ? 10.54 : 10.34))); // From farmdoc 2024/2025/2026 proj
+            const baseRate = 0.1; // Avg county rate (0.05-0.15; use real data/API for prod)
+            const subsidy = coverage <= 0.5 ? 0.67 : (coverage <= 0.75 ? 0.55 : 0.48); // Avg subsidy levels
+            const totalPremium = baseRate * projectedPrice * coverage * aphYield * acres;
+            const farmerPremium = totalPremium * (1 - subsidy);
+            document.getElementById('ins-result').innerText = `Estimated Farmer-Paid Premium: $${Math.round(farmerPremium)} total ($${Math.round(farmerPremium / acres)}/acre)`;
+            insData = { county, crop, aphYield, coverage: coverage * 100, acres, year, farmerPremium: Math.round(farmerPremium) };
+            document.getElementById('ins-export').style.display = 'block';
+        }
+        function exportInsPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.text('FarmRent AI - Crop Insurance Estimate', 10, 10);
+            doc.text(`County: ${insData.county}`, 10, 20);
+            doc.text(`Crop: ${insData.crop}`, 10, 30);
+            doc.text(`APH Yield: ${insData.aphYield} bu/acre`, 10, 40);
+            doc.text(`Coverage: ${insData.coverage}%`, 10, 50);
+            doc.text(`Acres: ${insData.acres}`, 10, 60);
+            doc.text(`Year: ${insData.year}`, 10, 70);
+            doc.text(`Estimated Premium: $${insData.farmerPremium}`, 10, 80);
+            doc.save('insurance_estimate.pdf');
+        }
+        function exportInsCSV() {
+            const csvContent = "data:text/csv;charset=utf-8,County,Crop,APH Yield,Coverage (%),Acres,Year,Estimated Premium\n" + `${insData.county},${insData.crop},${insData.aphYield},${insData.coverage},${insData.acres},${insData.year},${insData.farmerPremium}`;
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "insurance_estimate.csv");
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);

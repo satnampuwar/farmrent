@@ -35,7 +35,8 @@ const RentEstimator = () => {
         else if (acresValue < 200) sizeFactor = 1.05;
         else if (acresValue > 500) sizeFactor = 0.95;
         baseRent *= sizeFactor;
-        if (year === '2024') baseRent *= 1.019;
+        if (year === '2024') baseRent *= 1.019; // Adjust up for 2024 average (~1.9% higher)
+        else if (year === '2026') baseRent *= 0.981; // Projection: ~1.9% decline for 2026
 
         const estimatedRent = Math.round(baseRent);
         setResult(`Estimated Rent: $${estimatedRent} per acre – Time to thrive!`);
@@ -123,6 +124,7 @@ const RentEstimator = () => {
                     >
                         <option value="2024">2024</option>
                         <option value="2025">2025</option>
+                        <option value="2026">2026</option>
                     </select>
                     <button onClick={calculateRent} className="btn btn-primary w-100">
                         Harvest the Estimate

@@ -6,6 +6,7 @@ import Privacy from './components/Privacy';
 import RentEstimator from './components/RentEstimator';
 import CropShareCalculator from './components/CropShareCalculator';
 import ProfitLossCalculator from './components/ProfitLossCalculator';
+import InsuranceCalculator from './components/InsuranceCalculator';
 import NotificationSection from './components/NotificationSection';
 import MapSection from './components/MapSection';
 import SignupSection from './components/SignupSection';
@@ -34,6 +35,7 @@ function App() {
             <RentEstimator />
             <CropShareCalculator />
             <ProfitLossCalculator />
+            <InsuranceCalculator />
             <NotificationSection />
             <MapSection />
             <SignupSection />

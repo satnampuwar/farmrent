@@ -8,10 +8,8 @@ const Privacy = () => {
                 <p>We get it – sharing farm details feels personal. That's why we've built FarmRent AI like a trusted neighbor: transparent and secure.</p>
                 <ul>
                     <li>Opt-in magic: Share anonymously if you wish, helping the community without a trace back to you.</li>
-                    <li>Fort Knox for data: Encrypted, aggregated, and deletable at your say-so. GDPR/CCPA? We've got it covered.</li>
                     <li>No sneaky business: Your info fuels better estimates for all – never sold or shared.</li>
                 </ul>
-                <p className="quote">"In farming, as in life, privacy nurtures growth." - Anonymous Farmer</p>
             </div>
         </section>
     );
